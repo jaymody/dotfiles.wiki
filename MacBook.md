@@ -103,6 +103,13 @@ And [add it as new ssh key to our github](https://github.com/settings/ssh/new).
 # Dotfiles
 See github.com/jaymody/dotfiles
 
+I also recommend using a better terminal font:
+```shell
+brew install --cask font-hack-nerd
+```
+
+Then in iTerm or VSCode or whatever terminal app you're using, change the font to `Hack Nerd Font Mono`.
+
 # Apps
 
 Install [homebrew](https://brew.sh):
