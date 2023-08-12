@@ -11,6 +11,7 @@ Setting up Ubuntu Server on my PC to make it into a GPU enabled deep learning ma
     - Don't install additional software
 
 # Basic Setup
+
 ```shell
 # No more asking for password when using sudo
 echo "$USER ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/$USER
