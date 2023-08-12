@@ -1,6 +1,6 @@
 Setting up Ubuntu Server on my PC to make it into a GPU enabled deep learning machine that I can SSH into.
 
-## 1) Install Ubuntu
+## Install Ubuntu
 
 1. [Download the desired Ubuntu ISO](https://releases.ubuntu.com/20.04/)
 2. [Create a bootable USB Drive](https://ubuntu.com/tutorials/create-a-usb-stick-on-macos)
@@ -10,7 +10,7 @@ Setting up Ubuntu Server on my PC to make it into a GPU enabled deep learning ma
     - If connected to wifi or ethernet, run updates
     - Don't install additional software
 
-## 2) Basic Setup
+## Basic Setup
 ```shell
 # No more asking for password when using sudo
 echo "$USER ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/$USER
@@ -39,7 +39,7 @@ sudo apt install network-manager
 nmtui
 ```
 
-## 3) Setup SSH
+## SSH
 
 Install and verify SSH is running:
 
@@ -116,7 +116,7 @@ And finally, test our new static ip:
 ssh username@static_ip
 ```
 
-## 4) Github
+## Github
 
 Let's setup access to github so we can clone repos over ssh.
 
@@ -132,7 +132,7 @@ cat ~/.ssh/id_rsa.pub
 
 And [add it as new ssh key to our github](https://github.com/settings/ssh/new).
 
-## 5) Dotfiles
+## Dotfiles
 See [github.com/jaymody/dotfiles](https://github.com/jaymody/dotfiles)
 
 Zsh is probably not installed, so we'll need to run before setting up the dotfiles:
@@ -140,5 +140,5 @@ Zsh is probably not installed, so we'll need to run before setting up the dotfil
 sudo apt install zsh
 ```
 
-## 6) Deep Learning Stuff
+## Deep Learning
 TODO
