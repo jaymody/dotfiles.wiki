@@ -1,0 +1,1 @@
+This wiki contains random bits of information for setting up my various machines.
