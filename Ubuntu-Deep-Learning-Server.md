@@ -1,6 +1,6 @@
 Setting up Ubuntu Server on my PC to make it into a GPU enabled deep learning machine that I can SSH into.
 
-## Install Ubuntu
+# Install Ubuntu
 
 1. [Download the desired Ubuntu ISO](https://releases.ubuntu.com/20.04/)
 2. [Create a bootable USB Drive](https://ubuntu.com/tutorials/create-a-usb-stick-on-macos)
@@ -39,7 +39,7 @@ sudo apt install network-manager
 nmtui
 ```
 
-## SSH
+# SSH
 
 Install and verify SSH is running:
 
@@ -116,7 +116,7 @@ And finally, test our new static ip:
 ssh username@static_ip
 ```
 
-## Github
+# Github
 
 Let's setup access to github so we can clone repos over ssh.
 
@@ -132,7 +132,7 @@ cat ~/.ssh/id_rsa.pub
 
 And [add it as new ssh key to our github](https://github.com/settings/ssh/new).
 
-## Dotfiles
+# Dotfiles
 See [github.com/jaymody/dotfiles](https://github.com/jaymody/dotfiles)
 
 Zsh is probably not installed, so we'll need to run before setting up the dotfiles:
@@ -140,5 +140,29 @@ Zsh is probably not installed, so we'll need to run before setting up the dotfil
 sudo apt install zsh
 ```
 
-## Deep Learning
+# Deep Learning
 TODO
+
+
+# Other
+## Uninstalling Ubuntu
+If you just want to reinstall Ubuntu, you shouldn’t need to uninstall Ubuntu before reinstalling it (during the install, you can just select the already existing Ubuntu drive and it should just overwrite and wipe everything). However, if you want to reclaim that storage space in Windows, here’s the how to uninstall Ubuntu:
+
+1. In `Disk Management` , find the disk with Ubuntu installed on it and remove all volumes.
+2. There is probably gonna be an EFI partition that cannot be removed (the “Remove volume” option is greyed out). In this case, we’ll need to manually remove the partition. In Command Line or Power shell (with admin privileges), run ([source](https://www.winability.com/delete-protected-efi-disk-partition/)](https://www.winability.com/delete-protected-efi-disk-partition/)):
+    
+```powershell
+diskpart
+list disk
+select disk <DISK NUMBER> # MAKE SURE YOU SELECT THE CORRECT DISK, it should be the one with the most free storage
+clean
+exit
+```
+    
+3. Go back to `Disk Management`, it should prompt you to initialize the newly freed up disk. Create a new simple volume from it and now you can use that volume as you wish. 
+
+Now, if shit goes wrong (which happens if you restarted windows before deleting the EFI volume, or if you didn't correctly delete the EFI volume) you’ll probably find yourself face to face with `grub`.  No worries, just restart your computer and boot from the windows drive instead of the Ubuntu one. This only works if you installed Ubuntu on a separate drive from Windows, if you did the 2 operating systems same hard drive crap, you’re in god’s hands now. Maybe one of these articles might help:
+
+- https://unix.stackexchange.com/questions/259069/how-to-start-a-windows-partition-from-the-grub-command-line
+- https://dev.to/spectrumcetb/how-to-remove-ubuntu-completely-from-a-dual-boot-pc-uefi-3f12
+- https://askubuntu.com/questions/429610/uninstall-grub-and-use-windows-bootloader
