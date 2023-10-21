@@ -40,6 +40,30 @@ sudo apt install network-manager
 nmtui
 ```
 
+If you don't have an ethernet connection, and need to connect to wifi without `nmtui`, then you can modify `/etc/netplan/00-installer-config-wifi.yaml` to something like:
+```yaml
+network:
+  version: 2
+  wifis:
+    wlp2s0: # you may need to change this to the correct device identifier for your network card
+      access-points:
+        <WIFI NAME>:
+          password: <WIFI PASSWORD>
+      dhcp4: true
+      addresses: [192.168.3.XX/24] # choose XX to be whatever static IP you'd like
+      gateway4: 192.168.3.1 # this may also be 192.168.1.1, depending on your router configuration
+```
+
+Then, run:
+```bash
+sudo netplan apply
+```
+
+And check everything is up and running with:
+```bash
+ping 8.8.8.8
+```
+
 # SSH
 
 Install and verify SSH is running:
