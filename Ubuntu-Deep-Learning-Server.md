@@ -12,11 +12,13 @@ Setting up Ubuntu Server on my PC to make it into a GPU enabled deep learning ma
 
 # Basic Setup
 
+## Always Sudo
 First let's add ourselves to `sudoers` so we don't need to keep retyping the password on a sudo command:
 ```shell
 echo "$USER ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/$USER
 ```
 
+## Wifi
 Next, if we don't have an ethernet connection, and need to connect to wifi without `nmtui`, then we can modify `/etc/netplan/00-installer-config-wifi.yaml` to something like:
 ```yaml
 network:
@@ -47,11 +49,13 @@ If we're using wifi instead of an ethernet connection, we should also set `optio
 sudo vim /etc/netplan/00-installer-config.yaml
 ```
 
+## Disable `cloud-init`
 Let's also disable `cloud-init` as we won't need it and it slows down startup times:
 ```shell
 sudo touch /etc/cloud/cloud-init.disabled
 ```
 
+## Update and Reboot
 Finally, let's run some updates and reboot:
 ```
 sudo apt update -y && sudo apt upgrade -y
@@ -107,14 +111,12 @@ And apply these changes:
 sudo netplan apply
 ```
 
+## Static IP
 Now, the machines local ip address may change every now and then, which is annoying. We should instead assign it a static ip by adding the following lines to the corresponding device in `/etc/netplan/00-installer-config-wifi.yaml` (`00-installer-config.yaml` if using ethernet):
 
 ```yaml
-dhcp4: no
 addresses: [192.168.X.XX/24] # replace with desired ip address
 gateway4: 192.168.Y.YY # replace with output of ip route
-nameservers:
-  addresses: [8.8.4.4,8.8.8.8]
 ```
 
 For more details [see this article](https://linuxize.com/post/how-to-configure-static-ip-address-on-ubuntu-20-04/). Then let's apply our changes once more.
@@ -159,8 +161,7 @@ Zsh is probably not installed, so we'll need to run before setting up the dotfil
 sudo apt install zsh
 ```
 
-# Deep Learning
-## Nvidia Drivers
+# Nvidia Drivers
 ```
 sudo apt search "nvidia-headless-.*-server$" # use the version with the latest number
 sudo apt install --no-install-recommends nvidia-headless-470-server nvidia-utils-470-server
