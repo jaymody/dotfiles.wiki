@@ -12,35 +12,12 @@ Setting up Ubuntu Server on my PC to make it into a GPU enabled deep learning ma
 
 # Basic Setup
 
+First let's add ourselves to `sudoers` so we don't need to keep retyping the password on a sudo command:
 ```shell
-# No more asking for password when using sudo
 echo "$USER ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/$USER
-
-# Update and upgrade packages.
-sudo apt update -y && sudo apt upgrade -
-
-# Disable cloud-init so we get faster startup time
-sudo touch /etc/cloud/cloud-init.disabled
-
-# On startup, if you're computer is not connected via ethernet, it will
-# stall for 2 minutes saying "A start job is running for wait for
-# network to be configured". To avoid this, we need to add the
-# line "optional: true" to the corresponding ethernet device.
-#
-# See: https://askubuntu.com/questions/972215/a-start-job-is-running-for-wait-for-network-to-be-configured-ubuntu-server-17-1
-sudo vim /etc/netplan/00-installer-config.yaml
-
-# Reboot for changes to take affect.
-sudo reboot
 ```
 
-To connect via wifi instead of ethernet, try:
-```shell
-sudo apt install network-manager
-nmtui
-```
-
-If you don't have an ethernet connection, and need to connect to wifi without `nmtui`, then you can modify `/etc/netplan/00-installer-config-wifi.yaml` to something like:
+Next, if we don't have an ethernet connection, and need to connect to wifi without `nmtui`, then we can modify `/etc/netplan/00-installer-config-wifi.yaml` to something like:
 ```yaml
 network:
   version: 2
@@ -62,6 +39,23 @@ sudo netplan apply
 And check everything is up and running with:
 ```bash
 ping 8.8.8.8
+```
+
+If we're using wifi instead of an ethernet connection, we should also set `optional: true` in `/etc/netplan/00-installer-config.yaml`. Otherwise, on startup, the Ubuntu will stall for 2 minutes saying "A start job is running for wait for network to be configured".
+```shell
+# add "optional: true" to the ethernet device
+sudo vim /etc/netplan/00-installer-config.yaml
+```
+
+Let's also disable `cloud-init` as we won't need it and it slows down startup times:
+```shell
+sudo touch /etc/cloud/cloud-init.disabled
+```
+
+Finally, let's run some updates and reboot:
+```
+sudo apt update -y && sudo apt upgrade -y
+sudo reboot
 ```
 
 # SSH
