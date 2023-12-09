@@ -160,8 +160,13 @@ sudo apt install zsh
 ```
 
 # Deep Learning
-TODO
-
+## Nvidia Drivers
+```
+sudo apt search "nvidia-headless-.*-server$" # use the version with the latest number
+sudo apt install --no-install-recommends nvidia-headless-470-server nvidia-utils-470-server
+sudo reboot # you'll need to reboot for changes to take affect
+nvidia-smi # after rebooting, verify that everything installed correctly
+```
 
 # Other
 ## Uninstalling Ubuntu
