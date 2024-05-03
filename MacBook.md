@@ -142,7 +142,6 @@ Install my essential apps:
 ```shell
 brew install --cask \
     bitwarden \
-    brooklyn \
     discord \
     docker \
     gimp \
@@ -152,7 +151,6 @@ brew install --cask \
     keyboard-cleaner \
     mactex-no-gui \
     messenger \
-    microsoft-teams \
     notion \
     obsidian \
     raycast \
@@ -160,8 +158,7 @@ brew install --cask \
     slack \
     spotify \
     visual-studio-code \
-    whatsapp \
-    zoom
+    whatsapp
 ```
 
 Cleaup:
