@@ -85,31 +85,6 @@ Install XCode (which installs `git` and other important CLI tools):
 sudo xcode-select --install
 ```
 
-# Github
-Let's setup access to github so we can clone repos over ssh.
-
-First, we generate an ssh key (passphrase is optional):
-```shell
-ssh-keygen -t rsa -b 4096
-```
-
-Then, we copy the output of:
-```shell
-cat ~/.ssh/id_rsa.pub
-```
-
-And [add it as new ssh key to our github](https://github.com/settings/ssh/new).
-
-# Dotfiles
-See github.com/jaymody/dotfiles
-
-I also recommend using a better terminal font:
-```shell
-brew install --cask font-hack-nerd
-```
-
-Then in iTerm or VSCode or whatever terminal app you're using, change the font to `Hack Nerd Font Mono`.
-
 # Apps
 
 Install [homebrew](https://brew.sh):
@@ -165,3 +140,29 @@ Cleaup:
 ```shell
 brew cleanup
 ```
+
+# Github
+Let's setup access to github so we can clone repos over ssh.
+
+First, we generate an ssh key (passphrase is optional):
+```shell
+ssh-keygen -t rsa -b 4096
+```
+
+Then, we copy the output of:
+```shell
+cat ~/.ssh/id_rsa.pub
+```
+
+And [add it as new ssh key to our github](https://github.com/settings/ssh/new).
+
+# Dotfiles
+See github.com/jaymody/dotfiles
+
+I also recommend using a better terminal font:
+```shell
+brew tap homebrew/cask-fonts
+brew install font-hack-nerd-font
+```
+
+Then in iTerm or VSCode or whatever terminal app you're using, change the font to `Hack Nerd Font Mono`.
