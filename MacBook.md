@@ -110,7 +110,8 @@ brew install \
     tree \
     tmux \
     watch \
-    wget
+    wget \
+    fzf gh nvim bat stylua yazi zoxide
 ```
 
 Install my essential apps:
