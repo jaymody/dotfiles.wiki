@@ -117,20 +117,19 @@ brew install \
 Install my essential apps:
 ```shell
 brew install --cask \
+    alacritty \
     bitwarden \
     discord \
     docker \
     gimp \
     google-chrome \
     google-drive \
-    iterm2 \
     keyboard-cleaner \
     mactex-no-gui \
     messenger \
-    notion \
+    nikitabobko/tap/aerospace \
     obsidian \
     raycast \
-    rectangle \
     slack \
     spotify \
     visual-studio-code \
